@@ -7,4 +7,4 @@ resources:
   - ingress.yaml
 images:
   - name: ghcr.io/johngai19/ledgerflow
-    newTag: sha-a793aad
+    newTag: sha-7308497
