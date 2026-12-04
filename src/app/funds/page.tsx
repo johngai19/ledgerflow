@@ -18,6 +18,22 @@ export default function FundsPage() {
     return out;
   }, []);
 
+  const byCategory = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const e of (state?.expenses ?? []).filter((x) => x.status === "approved")) {
+      map.set(e.category, (map.get(e.category) ?? 0) + e.amount);
+    }
+    return [...map.entries()].sort((a, b) => b[1] - a[1]);
+  }, [state]);
+
+  const byFund = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const d of state?.donations ?? []) {
+      map.set(d.fundId, (map.get(d.fundId) ?? 0) + d.amount);
+    }
+    return [...map.entries()].sort((a, b) => b[1] - a[1]);
+  }, [state]);
+
   if (loading || !state) return <p className="text-gray-500">Loading…</p>;
 
   const incomeByMonth = months.map((m) =>
@@ -30,22 +46,6 @@ export default function FundsPage() {
   );
   const monthLabel = (m: string) =>
     new Date(`${m}-01T00:00:00`).toLocaleDateString("en-GB", { month: "short", year: "2-digit" });
-
-  const byCategory = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const e of state.expenses.filter((x) => x.status === "approved")) {
-      map.set(e.category, (map.get(e.category) ?? 0) + e.amount);
-    }
-    return [...map.entries()].sort((a, b) => b[1] - a[1]);
-  }, [state]);
-
-  const byFund = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const d of state.donations) {
-      map.set(d.fundId, (map.get(d.fundId) ?? 0) + d.amount);
-    }
-    return [...map.entries()].sort((a, b) => b[1] - a[1]);
-  }, [state]);
 
   return (
     <div className="space-y-6">
