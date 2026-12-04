@@ -1,0 +1,56 @@
+# LedgerFlow — GitOps manifests (Hong Kong cluster, Argo CD).
+# Image tag is written back here by CI (deploy/kustomization.yaml newTag).
+# Ingress is plain HTTP on purpose: the public face is Cloudflare-proxied
+# (like blog-staging/nextjs-poc) and Cloudflare terminates TLS at the edge.
+# ngaisphere.com is deliberately outside the cluster's cert-manager DNS01
+# zones and external-dns filters (John 2026-11-15), so no TLS section and
+# no cert-manager/external-dns annotations here.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ledgerflow
+  labels:
+    app: ledgerflow
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ledgerflow
+  template:
+    metadata:
+      labels:
+        app: ledgerflow
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: ledgerflow
+      containers:
+        - name: app
+          image: ghcr.io/johngai19/ledgerflow
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
