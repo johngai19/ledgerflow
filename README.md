@@ -1,18 +1,20 @@
 # LedgerFlow
 
-A finance ledger / treasury app for a small community organisation — donations
-and giving, expenses with approval, and bank reconciliation. Built as a
-portfolio piece for a Next.js + Supabase finance-platform role.
+I built LedgerFlow as a finance ledger for a small community organisation:
+donations and giving, expenses with approval, and bank reconciliation. It
+runs on Next.js 14 (App Router, TypeScript) with Tailwind CSS, and Supabase
+for Auth, Postgres, and Storage when configured. Without Supabase configured
+it runs on the local adapter, with state in localStorage.
 
-**All data in the demo is sample data.** The organisation is labelled
-"Demo Community Fund" and every donor, transaction, and figure is invented
-for demonstration. No real organisation, person, or transaction is
-represented, and no claim is made about real users.
+All data in the demo is sample data. The organisation is labelled "Demo
+Community Fund". Every donor, transaction, and figure is invented. No real
+organisation, person, or transaction is represented, and no claim is made
+about real users.
 
 ## What it does
 
-- **Donations & giving** — record donations (donor, fund, amount, method,
-  date), filter by fund and date range, and see monthly totals.
+- **Donations** — record a donation (donor, fund, amount, method, date),
+  filter by fund and date range, and see monthly totals.
 - **Expenses** — submit an expense with a category and an optional receipt
   attachment; expenses go through an approval flow
   (pending → approved / rejected). Only an admin can approve or reject.
@@ -26,7 +28,7 @@ represented, and no claim is made about real users.
 - **Auth & access** — email/password sign-in via Supabase Auth when
   configured. Roles are `admin` / `treasurer` / `viewer` and are enforced by
   Postgres row-level security (see migrations) as well as by the UI. In local
-  mode a role switcher in the header demonstrates the same enforcement.
+  mode a role switcher in the header applies the same enforcement.
 
 ## Stack
 
@@ -83,11 +85,11 @@ To serve the export: `npx serve out` (or use the Dockerfile).
    their role in the `profiles` table (`admin` to approve expenses).
 5. `npm run dev` — the header badge switches to "Supabase adapter".
 
-## Honest note
+## Limits
 
 The public demo runs on the **local adapter**: no backend, no account, and
-your entries live only in your own browser. The Supabase path above is the
-same code with a real database behind it — the migrations, RLS policies,
+entries live only in the visitor's own browser. The Supabase path above is
+the same code with a database behind it — the migrations, RLS policies,
 and Storage bucket are included and ready to apply, but the hosted demo
 does not connect to any Supabase project.
 

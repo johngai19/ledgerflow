@@ -1,9 +1,8 @@
 import type { LedgerState } from "./types";
 
 /**
- * Clearly labelled SAMPLE data. Nothing here is a real person, a real
- * organisation, or a real transaction — it exists only so the demo can be
- * explored without any setup. The UI and README both say so.
+ * Sample data. Every donor, transaction, and figure is invented.
+ * Nothing here is a real person, a real organisation, or a real transaction.
  */
 export const SAMPLE_ORG_NAME = "Demo Community Fund";
 

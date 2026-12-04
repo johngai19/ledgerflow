@@ -23,7 +23,7 @@ export function Stat({ label, value, sub }: { label: string; value: string; sub?
   );
 }
 
-/** Minimal grouped bar chart in plain SVG — no chart library needed. */
+/** Grouped bar chart in plain SVG. */
 export function GroupedBars({
   labels,
   income,
