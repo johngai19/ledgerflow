@@ -5,6 +5,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+  - ingress-johngai.yaml
   - issuer.yaml
 images:
   - name: ghcr.io/johngai19/ledgerflow

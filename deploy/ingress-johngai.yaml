@@ -1,0 +1,30 @@
+# Canonical public host on johngai.com (2026-12-14: showcase moved off
+# ngaisphere per John ruling). Direct DNS (GoDaddy) to the cluster ingress;
+# TLS from cert-manager letsencrypt-http01, same shape as the johngai.com
+# WordPress sites. Kept as a separate Ingress so the ngaisphere host's
+# Cloudflare-proxied, edge-terminated behavior is completely unchanged.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ledgerflow-johngai
+  labels:
+    app: ledgerflow
+  annotations:
+    cert-manager.io/issuer: letsencrypt-http01
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - ledgerflow.johngai.com
+      secretName: ledgerflow.johngai.com-tls
+  rules:
+    - host: ledgerflow.johngai.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ledgerflow
+                port:
+                  number: 80
