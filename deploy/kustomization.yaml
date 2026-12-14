@@ -5,6 +5,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+  - issuer.yaml
 images:
   - name: ghcr.io/johngai19/ledgerflow
     newTag: sha-4c1b6d2
