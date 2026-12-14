@@ -1,6 +1,8 @@
 # Public face is Cloudflare-proxied; TLS terminates at the Cloudflare edge
 # (same shape as blog-staging/nextjs-poc). No cert-manager TLS section:
 # letsencrypt-prod DNS01 does not cover ngaisphere.com (John 2026-11-15).
+# 2026-12-14: johngai.com subdomain added as canonical public host (showcase
+# moved off ngaisphere per John ruling); ngaisphere host kept live, unreferenced.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -10,6 +12,16 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
+    - host: ledgerflow.johngai.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ledgerflow
+                port:
+                  number: 80
     - host: ledgerflow.ngaisphere.com
       http:
         paths:
